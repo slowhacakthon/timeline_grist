@@ -1,0 +1,19 @@
+{
+  "widget": "timeline",
+  "version": "1.0.0",
+  "name": "Timeline Widget",
+  "description": "A custom timeline widget for Grist",
+  "author": "Your Name",
+  "url": "https://your-domain.com",
+  "email": "your@email.com",
+  "repository": "https://github.com/your-repo/timeline-widget",
+  "license": "MIT",
+  "grist": {
+    "access": "read-table",
+    "requiredColumns": [
+      {"name": "date", "type": "Date"},
+      {"name": "title", "type": "Text"},
+      {"name": "description", "type": "Text", "optional": true}
+    ]
+  }
+}
