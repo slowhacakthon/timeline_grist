@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grist Timeline</title>
+    <!-- Grist Plugin API -->
+    <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header id="header">
+            <div class="header-content">
+                <h1>Timeline</h1>
+                <div class="controls">
+                    <select id="category-filter" class="control-input hidden">
+                        <option value="ALL">Tout voir</option>
+                    </select>
+                    <button id="sort-btn" class="control-btn" title="Inverser l'ordre">
+                        <span id="sort-icon">↓</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Timeline Container -->
+        <div id="timeline" class="timeline"></div>
+
+        <!-- Loading State -->
+        <div id="loading" class="state-msg">
+            <div class="spinner"></div>
+            <p>Chargement...</p>
+        </div>
+        
+        <!-- Configuration Required State -->
+        <div id="empty-state" class="state-msg hidden">
+            <div class="icon">⚙️</div>
+            <h2>Configuration requise</h2>
+            <p>Veuillez mapper les colonnes dans le panneau "Creator Panel" de Grist.</p>
+            <ul class="requirements">
+                <li class="req-item"><span class="dot-req"></span><strong>Date</strong> (Requis)</li>
+                <li class="req-item"><span class="dot-req"></span><strong>Description</strong> (Requis)</li>
+                <li class="req-item"><span class="dot-opt"></span>Titre (Optionnel)</li>
+                <li class="req-item"><span class="dot-opt"></span>Catégorie (Optionnel)</li>
+            </ul>
+        </div>
+        
+        <!-- No Data State -->
+        <div id="no-data" class="state-msg hidden">
+            <p>Aucun événement trouvé pour les filtres actuels.</p>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script src="script.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

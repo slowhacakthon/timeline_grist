@@ -1,0 +1,6 @@
+{
+  "name": "Grist Timeline Widget",
+  "description": "A custom timeline widget that visualizes events from Grist data.",
+  "requestFramePermissions": [],
+  "url": "index.html"
+}
